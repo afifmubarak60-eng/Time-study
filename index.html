@@ -1,22 +1,21 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Time Study</title>
-<meta name="claude:search" content="Aplikasi time study untuk industrial engineer garmen. Stopwatch kumulatif dengan tombol LAP per elemen dan tombol Delay, hitung otomatis ΣOT/N, capacity 100% dan 90%, edit data di akhir, dan unduh PDF Time Study Form lengkap dengan garis alur merah. Mirip lembar kertas Time Study Form.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
 <style>
-:root{--bg:#F6F7F9;--card:#fff;--ink:#14181F;--mut:#5B6472;--ln:#D5DAE1;--ac:#0F6E6E;--nv:#14295A;--on:#fff;--soft:#E3F1F0;--wr:#9A4A06;--ws:#FDEBD3;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1317;--card:#181D23;--ink:#EEF1F4;--mut:#9AA4B1;--ln:#333C46;--ac:#3FB8B0;--nv:#E6ECF7;--on:#06201F;--soft:#16312F;--wr:#F0A55A;--ws:#3A2713;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0F1317;--card:#181D23;--ink:#EEF1F4;--mut:#9AA4B1;--ln:#333C46;--ac:#3FB8B0;--nv:#E6ECF7;--on:#06201F;--soft:#16312F;--wr:#F0A55A;--ws:#3A2713;color-scheme:dark}
+:root{--bg:#F6F7F9;--card:#fff;--ink:#14181F;--mut:#5B6472;--ln:#D5DAE1;--ac:#0F6E6E;--nv:#14295A;--on:#fff;--soft:#E3F1F0;--wr:#9A4A06;--ws:#FDEBD3;--dg:#B91C1C;--dgs:#FEE2E2;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1317;--card:#181D23;--ink:#EEF1F4;--mut:#9AA4B1;--ln:#333C46;--ac:#3FB8B0;--nv:#E6ECF7;--on:#06201F;--soft:#16312F;--wr:#F0A55A;--ws:#3A2713;--dg:#F87171;--dgs:#451A1A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1317;--card:#181D23;--ink:#EEF1F4;--mut:#9AA4B1;--ln:#333C46;--ac:#3FB8B0;--nv:#E6ECF7;--on:#06201F;--soft:#16312F;--wr:#F0A55A;--ws:#3A2713;--dg:#F87171;--dgs:#451A1A;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 Inter,Arial,sans-serif}
 .w{max-width:480px;margin:0 auto;padding:16px 16px 48px}h1{font-size:24px;margin:6px 0 2px}h3{font-size:13px;letter-spacing:.03em;text-transform:uppercase;color:var(--ac);margin:20px 0 8px}
 .mut{color:var(--mut)}.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px;margin:8px 0;display:flex;flex-direction:column;gap:8px}.card.row{flex-direction:row;align-items:flex-end}.ctr{text-align:center}.sc{overflow-x:auto}
 .row{display:flex;gap:8px;align-items:center}.grow{flex:1}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fl{display:flex;flex-direction:column;gap:3px;margin:4px 0}
 label{font-size:12px;color:var(--mut);font-weight:500}input{height:44px;box-sizing:border-box;width:100%;border:1px solid var(--ln);border-radius:10px;padding:0 10px;font:500 14px Inter,Arial,sans-serif;color:var(--ink);background:var(--card)}input[readonly]{opacity:.7}
-.btn{min-height:44px;border-radius:12px;border:1px solid var(--ln);background:var(--card);color:var(--ink);font:600 14px Inter,Arial,sans-serif;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;margin:2px 0}.btn.p{background:var(--ac);border-color:var(--ac);color:var(--on)}.btn.w{background:var(--wr);border-color:var(--wr);color:var(--card)}
+.btn{min-height:44px;border-radius:12px;border:1px solid var(--ln);background:var(--card);color:var(--ink);font:600 14px Inter,Arial,sans-serif;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;margin:2px 0}.btn.p{background:var(--ac);border-color:var(--ac);color:var(--on)}.btn.w{background:var(--wr);border-color:var(--wr);color:var(--card)}.btn.d{color:var(--dg);border-color:var(--dg);background:var(--dgs)}
 .big{width:100%;min-height:50px;margin-top:14px;font-size:15px}.huge{flex:2;min-height:96px;border-radius:18px;font-size:22px;flex-direction:column}.huge.sm{flex:1;font-size:18px}.huge small{font-size:12px;font-weight:500}
 .clk{font-size:56px;font-weight:700;color:var(--ac);letter-spacing:-.02em}.num{width:26px;height:26px;border-radius:13px;background:var(--soft);color:var(--ac);font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none}
 .el{display:flex;justify-content:space-between;padding:10px;border-radius:10px}.el.cur{background:var(--soft)}.sk{height:110px;display:flex;align-items:center;justify-content:center;border:1.5px dashed var(--ln);border-radius:10px}.sk img{max-height:100%;max-width:100%}
@@ -34,115 +33,240 @@ table{border-collapse:collapse;width:100%}th,td{padding:7px 4px;text-align:cente
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 <body>
-<div class="w"><header class="hd"><img alt="Logo PT Ungaran Sari Garments" src="data:image/png;base64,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"><div class="tx"><h2>PT UNGARAN SARI GARMENTS</h2><div class="l2"><span>KARANGJATI</span><b class="est">EST. 1975</b><i class="dv"></i><span class="grp">Busana Apparel Group</span></div></div></header><div id="msg" hidden></div><div id="app"></div></div>
+<div class="w">
+  <header class="hd">
+    <img alt="Logo PT Ungaran Sari Garments" src="data:image/png;base64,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">
+    <div class="tx">
+      <h2>PT UNGARAN SARI GARMENTS</h2>
+      <div class="l2"><span>KARANGJATI</span><b class="est">EST. 1975</b><i class="dv"></i><span class="grp">Busana Apparel Group</span></div>
+    </div>
+  </header>
+  <div id="msg" hidden></div>
+  <div id="app"></div>
+</div>
 <script>
 const t2=x=>Math.floor(x*100+1e-6)/100,p2=n=>String(n).padStart(2,'0'),cm=s=>Math.floor(s/60)+'.'+p2(s%60);
-function calc(S){let cum=0;const obs=[],dls=[];
-S.seq.forEach(x=>{if(x.k==='e'){cum+=x.top;(obs[x.c]=obs[x.c]||[])[x.e]={top:x.top,cum}}else{cum+=x.gap;x.found=cum;dls.push(x)}});
-const n=S.els.length,full=obs.filter(o=>o&&o.length===n&&o.every(Boolean)),N=full.length;
-const sum=S.els.map((_,e)=>full.reduce((a,o)=>a+o[e].top,0)),avg=sum.map(s=>N?t2(s/N):0);
-const tot=t2(avg.reduce((a,b)=>a+b,0));
-return{obs,dls,rows:[...new Set(dls.map(d=>d.cause))],N,sum,avg,tot,c100:tot?t2(3600/tot):0,c90:tot?t2(3600/tot*.9):0}}
+function calc(S){
+  let cum=0;const obs=[],dls=[];
+  S.seq.forEach(x=>{
+    if(x.k==='e'){cum+=x.top;(obs[x.c]=obs[x.c]||[])[x.e]={top:x.top,cum}}
+    else{cum+=x.gap;x.found=cum;dls.push(x)}
+  });
+  const n=S.els.length,full=obs.filter(o=>o&&o.length===n&&o.every(Boolean)),N=full.length;
+  const sum=S.els.map((_,e)=>full.reduce((a,o)=>a+o[e].top,0)),avg=sum.map(s=>N?t2(s/N):0);
+  const tot=t2(avg.reduce((a,b)=>a+b,0));
+  return{obs,dls,rows:[...new Set(dls.map(d=>d.cause))],N,sum,avg,tot,c100:tot?t2(3600/tot):0,c90:tot?t2(3600/tot*.9):0};
+}
 
 async function mkPdf(S){
-const {jsPDF}=window.jspdf,d=new jsPDF({orientation:'landscape',unit:'pt',format:'a4'}),K=calc(S),n=S.els.length,f=S.f;
-const W=842,H=595,L=24,TW=794,N=Math.max(12,+f.units||12,K.obs.length),ow=432/N,ss=Math.min(1,ow/36);
-function T(s,x,y,sz,st,al,c){s=String(s);sz=sz||7.5;c=c||[0,0,0];d.setFont('helvetica',st||'normal');d.setFontSize(sz);d.setTextColor(...c);d.setDrawColor(...c);
-const ps=s.split('Σ');if(ps.length===1){d.text(s,x,y,{align:al||'left'});return}
-const w=sz*.6,h=sz*.72,sw=w+1,tw=ps.reduce((a,p)=>a+d.getTextWidth(p),0)+sw*(ps.length-1);let cx=al==='center'?x-tw/2:al==='right'?x-tw:x;
-ps.forEach((p,i)=>{if(i){d.setLineWidth(.7);[[w,-h,0,-h],[0,-h,w*.55,-h/2],[w*.55,-h/2,0,0],[0,0,w,0]].forEach(a=>d.line(cx+a[0],y+a[1],cx+a[2],y+a[3]));d.setLineWidth(.6);cx+=sw}d.text(p,cx,y);cx+=d.getTextWidth(p)})}
-const R=(x,y,w,h,fl)=>{if(fl){d.setFillColor(241,241,241);d.rect(x,y,w,h,'F')}d.setDrawColor(0);d.setLineWidth(.6);d.rect(x,y,w,h,'S')},Ln=(a,b,c,e)=>{d.setDrawColor(0);d.setLineWidth(.6);d.line(a,b,c,e)};
-const lab=(x,y,l,v)=>{T(l,x+4,y+11,6.8,'bold');d.setFont('helvetica','bold');d.setFontSize(6.8);T(': '+v,x+7+d.getTextWidth(l),y+11,7.6)};
-T('PT. Ungaran Sari Garments',L,30,11,'bold');T('Industrial Engineering',L,41,7.5);T('Time Study Form',W/2,38,19,'bold','center');
-const top=50,rh=16,hh=96,lw=300,sw=170,yw=150,xk=L+lw,xl=xk+sw,xr=xl+yw,rw=TW-lw-sw-yw;
-[[L,lw],[xk,sw],[xl,yw],[xr,rw]].forEach(a=>R(a[0],top,a[1],hh));
-lab(L,top,'Product Code',f.code);Ln(L,top+rh,L+lw,top+rh);lab(L,top+rh,'Description',f.desc.length>64?f.desc.slice(0,63)+'...':f.desc);Ln(L,top+rh*2,L+lw,top+rh*2);
-[[['Name',f.name],['Emp. No',f.emp]],[['Dept.',f.dept],['Section',f.sect]],[['M/C Type',f.mtype],['M/C No.',f.mno]],[['Fabric Type',f.fabric],['Total Units',f.units]]].forEach((p,i)=>{const y=top+rh*(i+2);if(i)Ln(L,y,L+lw,y);Ln(L+lw/2,y,L+lw/2,y+rh);lab(L,y,...p[0]);lab(L+lw/2,y,...p[1])});
-T('SKETCH',xk+5,top+10,7.5,'bold');if(S.sketch)d.addImage(S.sketch,'PNG',xk+(sw-114)/2,top+16,114,76);
-T('LAY OUT',xl+5,top+10,7.5,'bold');d.setDrawColor(0);d.rect(xl+12,top+22,22,58);d.text('Storage',xl+26,top+62,{angle:90});d.rect(xl+62,top+22,62,24);T('Mesin',xl+93,top+37,7,'normal','center',[90,90,90]);d.circle(xl+93,top+72,10);T('Operator',xl+93,top+93,6.5,'normal','center',[90,90,90]);
-[['Sr. No.',f.sr],['Date',f.date],['Start Time',hm(S.start)],['End Time',hm(S.end)],['Incharge',f.incharge],['Done By',f.by]].forEach((p,i)=>{if(i)Ln(xr,top+rh*i,xr+rw,top+rh*i);lab(xr,top+rh*i,...p)});
-const cw=[20,100,...Array(N).fill(ow),34,42,32,32,102],xs=[L];cw.forEach(w=>xs.push(xs[xs.length-1]+w));const hy=146,h1=13,h2=12,by=hy+h1+h2,oN=2+N;
-R(L,hy,TW,h1+h2,1);xs.forEach((x,i)=>Ln(x,i>2&&i<oN?hy+h1:hy,x,by));Ln(xs[2],hy+h1,xs[oN],hy+h1);
-Object.entries({0:'No',1:'DESCRIPTION',[oN]:'ΣOT',[oN+1]:'ΣOT / N',[oN+2]:'RATE',[oN+3]:'BT',[oN+4]:'REMARK'}).forEach(([i,s])=>T(s,(xs[i]+xs[+i+1])/2,hy+(h1+h2)/2+2.5,7,'bold','center'));
-T('OBSERVATION',(xs[2]+xs[oN])/2,hy+9.5,7,'bold','center');for(let i=0;i<N;i++)T(i+1,(xs[2+i]+xs[3+i])/2,by-3.5,6.8,'bold','center');
-R(L,hy,TW,h1+h2);
-const dr=K.rows.length,EH=Math.max(28,Math.min(46,(571-by-dr*30)/n)),DH=30,BH=22,xr0=xs[oN+4];let y=by;
-S.els.forEach((nm,e)=>{const yt=by+e*EH;y=yt+EH;Ln(L,y,xr0,y);T(e+1,L+10,yt+EH/2+2.5,7.5,'normal','center');
-d.setFont('helvetica','normal');d.setFontSize(7.5);const ls=d.splitTextToSize(nm,92);ls.forEach((l,k)=>T(l,xs[1]+4,yt+EH/2+2.5-(ls.length-1)*4.5+k*9,7.5));
-for(let c=0;c<K.obs.length;c++){const o=K.obs[c]&&K.obs[c][e];if(!o)continue;const cx=xs[2+c]+ow/2;T(o.top,cx,yt+14,8*ss,'bold','center');d.setDrawColor(204);d.setLineWidth(.4);d.line(xs[2+c],yt+19,xs[3+c],yt+19);T(cm(o.cum),cx,yt+31,6.8*ss,'normal','center',[85,85,85])}
-T(K.sum[e],(xs[oN]+xs[oN+1])/2,yt+EH/2+2.5,7.5,'normal','center');T(K.avg[e].toFixed(2),(xs[oN+1]+xs[oN+2])/2,yt+EH/2+2.5,8,'bold','center')});
-K.rows.forEach((r,i)=>{const yt=by+n*EH+i*DH;y=yt+DH;Ln(L,y,xr0,y);d.setFont('helvetica','normal');d.setFontSize(7.5);d.splitTextToSize('Delay, '+r,92).forEach((l,k,a)=>T(l,xs[1]+4,yt+DH/2+2.5-(a.length-1)*4.5+k*9,7.5));
-K.dls.filter(x=>x.cause===r).forEach(x=>{const cx=xs[2+x.c]+ow/2;T(x.gap,cx,yt+12,8*ss,'bold','center');d.setDrawColor(204);d.setLineWidth(.4);d.line(xs[2+x.c],yt+16,xs[3+x.c],yt+16);T(cm(x.found),cx,yt+26,6.8*ss,'normal','center',[85,85,85])})});
-while(y+BH<=571){y+=BH;Ln(L,y,xr0,y)}xs.forEach(x=>Ln(x,by,x,y));Ln(L,y,L+TW,y);
-d.setFont('helvetica','normal');d.setFontSize(6.6);const sm=K.avg.map(v=>v.toFixed(2)),rem=['Data aktual = '+(S.aktual||'-'),'','Jumlah ΣOT/N',...d.splitTextToSize('= '+sm.join(' + '),94),'= '+K.tot.toFixed(2),'','Capacity 100%','= 3600 / '+K.tot.toFixed(2),'= '+K.c100.toFixed(2),'','Capacity 90%','= (3600 / '+K.tot.toFixed(2)+') × 90%','= '+K.c90.toFixed(2)];
-rem.forEach((s,i)=>T(s,xr0+4,by+11+i*9.6,6.6,/^(Capacity|Jumlah|Data)/.test(s)?'bold':'normal'));
-const cx=c=>xs[2]+(c+.5)*ow,rt=e=>by+e*EH,dt=r=>by+n*EH+r*DH,RED=[192,39,45];
-function P(p){d.setDrawColor(...RED);d.setFillColor(...RED);d.setLineWidth(.6);const[x0,y0]=p[p.length-2],[x1,y1]=p[p.length-1],l=Math.hypot(x1-x0,y1-y0)||1,ux=(x1-x0)/l,uy=(y1-y0)/l,bx=x1-ux*3.8,bq=y1-uy*3.8;
-d.setLineDashPattern([2.2,1.8],0);for(let i=0;i<p.length-1;i++){const a=p[i],b=i===p.length-2?[bx,bq]:p[i+1];d.line(a[0],a[1],b[0],b[1])}d.setLineDashPattern([],0);
-d.triangle(x1,y1,bx-uy*2,bq+ux*2,bx+uy*2,bq-ux*2,'F')}
-const it=S.seq.filter(x=>x.c<K.obs.length).map(x=>x.k==='e'?{k:'e',c:x.c,e:x.e}:{k:'d',c:x.c,r:K.rows.indexOf(x.cause)});
-for(let i=1;i<it.length;i++){const a=it[i-1],b=it[i],ax=cx(a.c),bx=cx(b.c);
-if(a.k==='e'&&b.k==='e'){if(b.c===a.c)P([[ax,rt(a.e)+EH-10],[ax,rt(b.e)+6]]);else P([[ax+14,rt(a.e)+EH-10],[bx-14,by+4]])}
-else if(a.k==='e'&&b.k==='d'){const y0=rt(a.e)+EH-10,tip=dt(b.r)+5;if(a.e===n-1)P([[ax,y0],[ax,tip]]);else P([[ax-2,y0],[ax-13,y0+11],[ax-13,dt(b.r)-6],[ax-3,tip]])}
-else if(a.k==='d'&&b.k==='e'){const y0=dt(a.r)+12;if(b.c===a.c)P([[ax+11,y0],[ax+11,rt(b.e)+11],[ax+7,rt(b.e)+11]]);else P([[ax+14,y0],[bx-14,by+4]])}}
-T('Dibuat dengan aplikasi Time Study. Atas: waktu elemen (detik). Bawah: pembacaan stopwatch kumulatif (menit.detik). Garis merah putus-putus: urutan pengamatan.',L,H-12,5.8,'normal','left',[90,90,90]);
-return d.output('arraybuffer')}
+  const {jsPDF}=window.jspdf,d=new jsPDF({orientation:'landscape',unit:'pt',format:'a4'}),K=calc(S),n=S.els.length,f=S.f;
+  const W=842,H=595,L=24,TW=794,N=Math.max(12,+f.units||12,K.obs.length),ow=432/N,ss=Math.min(1,ow/36);
+  function T(s,x,y,sz,st,al,c){
+    s=String(s);sz=sz||7.5;c=c||[0,0,0];d.setFont('helvetica',st||'normal');d.setFontSize(sz);d.setTextColor(...c);d.setDrawColor(...c);
+    const ps=s.split('Σ');if(ps.length===1){d.text(s,x,y,{align:al||'left'});return}
+    const w=sz*.6,h=sz*.72,sw=w+1,tw=ps.reduce((a,p)=>a+d.getTextWidth(p),0)+sw*(ps.length-1);let cx=al==='center'?x-tw/2:al==='right'?x-tw:x;
+    ps.forEach((p,i)=>{
+      if(i){d.setLineWidth(.7);[[w,-h,0,-h],[0,-h,w*.55,-h/2],[w*.55,-h/2,0,0],[0,0,w,0]].forEach(a=>d.line(cx+a[0],y+a[1],cx+a[2],y+a[3]));d.setLineWidth(.6);cx+=sw}
+      d.text(p,cx,y);cx+=d.getTextWidth(p);
+    });
+  }
+  const R=(x,y,w,h,fl)=>{if(fl){d.setFillColor(241,241,241);d.rect(x,y,w,h,'F')}d.setDrawColor(0);d.setLineWidth(.6);d.rect(x,y,w,h,'S')};
+  const Ln=(a,b,c,e)=>{d.setDrawColor(0);d.setLineWidth(.6);d.line(a,b,c,e)};
+  const lab=(x,y,l,v)=>{T(l,x+4,y+11,6.8,'bold');d.setFont('helvetica','bold');d.setFontSize(6.8);T(': '+v,x+7+d.getTextWidth(l),y+11,7.6)};
+  T('PT. Ungaran Sari Garments - Karangjati',L,30,11,'bold');
+  T('Industrial Engineering',L,41,7.5);
+  T('Time Study Form',W/2,38,19,'bold','center');
+  const top=50,rh=16,hh=96,lw=300,sw=170,yw=150,xk=L+lw,xl=xk+sw,xr=xl+yw,rw=TW-lw-sw-yw;
+  [[L,lw],[xk,sw],[xl,yw],[xr,rw]].forEach(a=>R(a[0],top,a[1],hh));
+  lab(L,top,'Product Code',f.code);Ln(L,top+rh,L+lw,top+rh);
+  lab(L,top+rh,'Description',f.desc.length>64?f.desc.slice(0,63)+'...':f.desc);Ln(L,top+rh*2,L+lw,top+rh*2);
+  [[['Name',f.name],['Emp. No',f.emp]],[['Dept.',f.dept],['Section',f.sect]],[['M/C Type',f.mtype],['M/C No.',f.mno]],[['Fabric Type',f.fabric],['Total Units',f.units]]].forEach((p,i)=>{
+    const y=top+rh*(i+2);if(i)Ln(L,y,L+lw,y);Ln(L+lw/2,y,L+lw/2,y+rh);lab(L,y,...p[0]);lab(L+lw/2,y,...p[1]);
+  });
+  T('SKETCH',xk+5,top+10,7.5,'bold');
+  if(S.sketch)d.addImage(S.sketch,'PNG',xk+(sw-114)/2,top+16,114,76);
+  T('LAY OUT',xl+5,top+10,7.5,'bold');d.setDrawColor(0);d.rect(xl+12,top+22,22,58);d.text('Storage',xl+26,top+62,{angle:90});d.rect(xl+62,top+22,62,24);
+  T('Machine',xl+93,top+37,7,'normal','center',[90,90,90]);d.circle(xl+93,top+72,10);T('Operator',xl+93,top+93,6.5,'normal','center',[90,90,90]);
+  [['Sr. No.',f.sr],['Date',f.date],['Start Time',hm(S.start)],['End Time',hm(S.end)],['Incharge',f.incharge],['Done By',f.by]].forEach((p,i)=>{if(i)Ln(xr,top+rh*i,xr+rw,top+rh*i);lab(xr,top+rh*i,...p)});
+  const cw=[20,100,...Array(N).fill(ow),34,42,32,32,102],xs=[L];cw.forEach(w=>xs.push(xs[xs.length-1]+w));
+  const hy=146,h1=13,h2=12,by=hy+h1+h2,oN=2+N;
+  R(L,hy,TW,h1+h2,1);xs.forEach((x,i)=>Ln(x,i>2&&i<oN?hy+h1:hy,x,by));Ln(xs[2],hy+h1,xs[oN],hy+h1);
+  Object.entries({0:'No',1:'DESCRIPTION',[oN]:'ΣOT',[oN+1]:'ΣOT / N',[oN+2]:'RATE',[oN+3]:'BT',[oN+4]:'REMARK'}).forEach(([i,s])=>T(s,(xs[i]+xs[+i+1])/2,hy+(h1+h2)/2+2.5,7,'bold','center'));
+  T('OBSERVATION',(xs[2]+xs[oN])/2,hy+9.5,7,'bold','center');
+  for(let i=0;i<N;i++)T(i+1,(xs[2+i]+xs[3+i])/2,by-3.5,6.8,'bold','center');
+  R(L,hy,TW,h1+h2);
+  const dr=K.rows.length,EH=Math.max(28,Math.min(46,(571-by-dr*30)/n)),DH=30,BH=22,xr0=xs[oN+4];let y=by;
+  S.els.forEach((nm,e)=>{
+    const yt=by+e*EH;y=yt+EH;Ln(L,y,xr0,y);T(e+1,L+10,yt+EH/2+2.5,7.5,'normal','center');
+    d.setFont('helvetica','normal');d.setFontSize(7.5);
+    const ls=d.splitTextToSize(nm,92);ls.forEach((l,k)=>T(l,xs[1]+4,yt+EH/2+2.5-(ls.length-1)*4.5+k*9,7.5));
+    for(let c=0;c<K.obs.length;c++){
+      const o=K.obs[c]&&K.obs[c][e];if(!o)continue;const cx=xs[2+c]+ow/2;
+      T(o.top,cx,yt+14,8*ss,'bold','center');d.setDrawColor(204);d.setLineWidth(.4);d.line(xs[2+c],yt+19,xs[3+c],yt+19);
+      T(cm(o.cum),cx,yt+31,6.8*ss,'normal','center',[85,85,85]);
+    }
+    T(K.sum[e],(xs[oN]+xs[oN+1])/2,yt+EH/2+2.5,7.5,'normal','center');
+    T(K.avg[e].toFixed(2),(xs[oN+1]+xs[oN+2])/2,yt+EH/2+2.5,8,'bold','center');
+  });
+  K.rows.forEach((r,i)=>{
+    const yt=by+n*EH+i*DH;y=yt+DH;Ln(L,y,xr0,y);d.setFont('helvetica','normal');d.setFontSize(7.5);
+    d.splitTextToSize('Delay, '+r,92).forEach((l,k,a)=>T(l,xs[1]+4,yt+DH/2+2.5-(a.length-1)*4.5+k*9,7.5));
+    K.dls.filter(x=>x.cause===r).forEach(x=>{
+      const cx=xs[2+x.c]+ow/2;T(x.gap,cx,yt+12,8*ss,'bold','center');
+      d.setDrawColor(204);d.setLineWidth(.4);d.line(xs[2+x.c],yt+16,xs[3+x.c],yt+16);
+      T(cm(x.found),cx,yt+26,6.8*ss,'normal','center',[85,85,85]);
+    });
+  });
+  while(y+BH<=571){y+=BH;Ln(L,y,xr0,y)}xs.forEach(x=>Ln(x,by,x,y));Ln(L,y,L+TW,y);
+  d.setFont('helvetica','normal');d.setFontSize(6.6);
+  const sm=K.avg.map(v=>v.toFixed(2));
+  const rem=['Actual Data = '+(S.aktual||'-'),'','Total ΣOT/N',...d.splitTextToSize('= '+sm.join(' + '),94),'= '+K.tot.toFixed(2),'','Capacity 100%','= 3600 / '+K.tot.toFixed(2),'= '+K.c100.toFixed(2),'','Capacity 90%','= (3600 / '+K.tot.toFixed(2)+') × 90%','= '+K.c90.toFixed(2)];
+  rem.forEach((s,i)=>T(s,xr0+4,by+11+i*9.6,6.6,/^(Capacity|Total|Actual)/.test(s)?'bold':'normal'));
+  const cx=c=>xs[2]+(c+.5)*ow,rt=e=>by+e*EH,dt=r=>by+n*EH+r*DH,RED=[192,39,45];
+  function P(p){
+    d.setDrawColor(...RED);d.setFillColor(...RED);d.setLineWidth(.6);
+    const[x0,y0]=p[p.length-2],[x1,y1]=p[p.length-1],l=Math.hypot(x1-x0,y1-y0)||1,ux=(x1-x0)/l,uy=(y1-y0)/l,bx=x1-ux*3.8,bq=y1-uy*3.8;
+    d.setLineDashPattern([2.2,1.8],0);
+    for(let i=0;i<p.length-1;i++){const a=p[i],b=i===p.length-2?[bx,bq]:p[i+1];d.line(a[0],a[1],b[0],b[1])}
+    d.setLineDashPattern([],0);
+    d.triangle(x1,y1,bx-uy*2,bq+ux*2,bx+uy*2,bq-ux*2,'F');
+  }
+  const it=S.seq.filter(x=>x.c<K.obs.length).map(x=>x.k==='e'?{k:'e',c:x.c,e:x.e}:{k:'d',c:x.c,r:K.rows.indexOf(x.cause)});
+  for(let i=1;i<it.length;i++){
+    const a=it[i-1],b=it[i],ax=cx(a.c),bx=cx(b.c);
+    if(a.k==='e'&&b.k==='e'){if(b.c===a.c)P([[ax,rt(a.e)+EH-10],[ax,rt(b.e)+6]]);else P([[ax+14,rt(a.e)+EH-10],[bx-14,by+4]])}
+    else if(a.k==='e'&&b.k==='d'){const y0=rt(a.e)+EH-10,tip=dt(b.r)+5;if(a.e===n-1)P([[ax,y0],[ax,tip]]);else P([[ax-2,y0],[ax-13,y0+11],[ax-13,dt(b.r)-6],[ax-3,tip]])}
+    else if(a.k==='d'&&b.k==='e'){const y0=dt(a.r)+12;if(b.c===a.c)P([[ax+11,y0],[ax+11,rt(b.e)+11],[ax+7,rt(b.e)+11]]);else P([[ax+14,y0],[bx-14,by+4]])}
+  }
+  T('Generated with Time Study app. Top: element time (seconds). Bottom: cumulative stopwatch reading (min.sec). Dashed red line: observation sequence.',L,H-12,5.8,'normal','left',[90,90,90]);
+  return d.output('arraybuffer');
+}
 
 const $=q=>document.querySelector(q),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const today=()=>{const d=new Date();return p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+d.getFullYear()};
 const hm=ms=>{if(!ms)return'-';const d=new Date(ms);return p2(d.getHours())+'.'+p2(d.getMinutes())};
 const tv=ms=>{const d=new Date(ms);return p2(d.getHours())+':'+p2(d.getMinutes())};
-const fresh=()=>({id:Date.now(),ph:'setup',f:{code:'',desc:'',fabric:'',units:12,name:'',emp:'',dept:'Sewing',sect:'',mtype:'',mno:'',incharge:'',by:ls.get('by',''),date:today(),sr:''},els:['Elemen 1','Elemen 2','Elemen 3'],seq:[],sketch:null,start:null,end:null,aktual:'',dly:null});
+const fresh=()=>({id:Date.now(),ph:'setup',f:{code:'',desc:'',fabric:'',units:12,name:'',emp:'',dept:'Sewing',sect:'',mtype:'',mno:'',incharge:'',by:ls.get('by',''),date:today(),sr:''},els:['Element 1','Element 2','Element 3'],seq:[],sketch:null,start:null,end:null,aktual:'',dly:null});
 let S=fresh(),H=ls.get('hist',[]),T0=0,tm=null,smp=null,dl=null;
-const CA=['Benang putus','Ambil bahan','Mesin bermasalah','Lainnya'],el=()=>Math.round((Date.now()-T0)/1000),base=()=>S.seq.reduce((a,x)=>a+(x.k==='e'?x.top:x.gap),0);
+const CA=['Thread break','Fetch material','Machine issue','Other'],el=()=>Math.round((Date.now()-T0)/1000),base=()=>S.seq.reduce((a,x)=>a+(x.k==='e'?x.top:x.gap),0);
 const pos=()=>{const k=S.seq.filter(x=>x.k==='e').length,n=S.els.length;return{c:Math.floor(k/n),e:k%n}};
 const msg=t=>{const m=$('#msg');m.textContent=t||'';m.hidden=!t},clk=s=>Math.floor(s/60)+':'+p2(s%60);
 const fl=(l,k,t,ro)=>`<div class=fl><label>${l}</label><input data-f="${k}" type="${t||'text'}" value="${esc(S.f[k])}"${ro?' readonly':''}></div>`;
 function save(){const h={id:S.id,f:S.f,els:S.els,seq:S.seq,start:S.start,end:S.end,aktual:S.aktual},i=H.findIndex(x=>x.id===S.id);i<0?H.unshift(h):H[i]=h;ls.set('hist',H.slice(0,40))}
+
 function vSetup(){
-return `<h1>Time Study Form</h1><p class=mut>Isi data, lalu tentukan elemen kerja.</p><h3>Produk</h3><div class=g2>${fl('Product code','code')}${fl('Sr. No.','sr')}</div>${fl('Description (pengerjaan)','desc')}<div class=g2>${fl('Fabric type','fabric')}${fl('Total units (siklus)','units','number')}</div>
-<h3>Operator & mesin</h3><div class=g2>${fl('Name','name')}${fl('Emp. No','emp')}${fl('Dept.','dept')}${fl('Section','sect')}${fl('M/C type','mtype')}${fl('M/C no.','mno')}</div>
-<h3>Pengesahan</h3><div class=g2>${fl('Date','date','text',1)}${fl('Incharge','incharge')}<div class=fl><label>Start time (otomatis)</label><input value="Otomatis" readonly></div><div class=fl><label>End time (otomatis)</label><input value="Otomatis" readonly></div></div>${fl('Done by (IE)','by')}
-<h3>Sketch</h3><div class=card><div class=sk>${S.sketch?`<img alt="Sketch" src="${S.sketch}">`:'<span class=mut>Belum ada sketsa</span>'}</div><div class=row>${smp?'<button class=btn data-a=autosk>Buat otomatis dari deskripsi</button>':''}<label class=btn>Pakai foto<input type=file accept="image/*" hidden id=ph></label></div></div>
-<h3>Elemen kerja</h3><div class=card>${S.els.map((x,i)=>`<div class=row><span class=num>${i+1}</span><input data-el=${i} value="${esc(x)}">${S.els.length>1?`<button class=btn data-a=delel data-i=${i} aria-label="Hapus elemen ${i+1}">Hapus</button>`:''}</div>`).join('')}<button class=btn data-a=addel>+ Tambah elemen</button></div>
-<button class="btn p big" data-a=go>Lanjut: mulai pengamatan</button>${H.length?`<h3>Riwayat</h3><div class=card>${H.slice(0,8).map((h,i)=>{const k=calc(h);return`<div class=row><div class=grow><b>${esc(h.f.code||'-')}</b> · ${esc(h.f.name||'-')}<br><span class=mut>${h.f.date} · Sr. ${h.f.sr} · 90%: ${k.c90.toFixed(2)}/jam</span></div><button class=btn data-a=hpdf data-i=${i}>PDF</button></div>`}).join('')}</div>`:''}`}
-function vRun(){const{c,e}=pos(),n=S.els.length,on=!!S.start;
-const rows=S.els.map((x,i)=>{const o=S.seq.find(y=>y.k==='e'&&y.c===c&&y.e===i);return`<div class="el${i===e?' cur':''}"><span>${i+1}. ${esc(x)}</span><b>${o?o.top+' dtk':i===e&&on?'berjalan':'–'}</b></div>`}).join('');
-const dlg=S.dly!=null?`<div class=sheet><b>Penyebab delay</b><div class=chips>${CA.map(x=>`<button class=chip data-a=cause data-v="${x}">${x}</button>`).join('')}</div><div class=row><input id=cx placeholder="Penyebab lain"><button class=btn data-a=causex>Simpan</button></div></div>`:'';
-return `<h1>Pengamatan</h1><p class=mut>Siklus ${Math.min(c+1,S.f.units)} dari ${S.f.units} · ${on?'Mulai '+hm(S.start):'Belum dimulai'}</p><div class="card ctr"><div class=mut>Stopwatch (menit:detik)</div><div class=clk id=clk>${on?clk(el()):'0:00'}</div></div>
-${on?`<div class=row><button class="btn p huge" data-a=lap>LAP<small>Elemen ${e+1} selesai</small></button><button class="btn w huge sm" data-a=dly>Delay</button></div><div class=card>${rows}</div><button class="btn big" data-a=fin>Selesai studi</button>`:`<button class="btn p huge" data-a=begin>Mulai stopwatch</button>`}${dlg}`}
-function vEdit(){const idx={};S.seq.forEach((x,i)=>{if(x.k==='e')idx[x.c+'_'+x.e]=i});const full=Math.floor(S.seq.filter(x=>x.k==='e').length/S.els.length);
-return `<h1>Cek & Edit Data</h1><p class=mut>Ubah angka atau nama jika perlu. Hasil dihitung ulang otomatis.</p><h3>Elemen</h3><div class=card>${S.els.map((x,i)=>`<div class=row><span class=num>${i+1}</span><input data-el=${i} value="${esc(x)}"></div>`).join('')}</div>
-<h3>Waktu elemen (detik)</h3><div class="card sc"><table><tr><th>Siklus</th>${S.els.map((_,i)=>`<th>E${i+1}</th>`).join('')}</tr>${Array.from({length:full},(_,c)=>`<tr><th>${c+1}</th>${S.els.map((_,e)=>`<td><input type=number inputmode=numeric min=0 data-top=${idx[c+'_'+e]} value="${S.seq[idx[c+'_'+e]].top}"></td>`).join('')}</tr>`).join('')}</table></div>
-<h3>Delay</h3>${S.seq.some(x=>x.k==='d')?S.seq.map((x,i)=>x.k!=='d'?'':`<div class="card row"><div class=grow><label>Siklus ${x.c+1} · penyebab</label><input data-cause=${i} value="${esc(x.cause)}"></div><div><label>Selisih (dtk)</label><input type=number min=0 data-gap=${i} value="${x.gap}" style="width:80px"></div><button class=btn data-a=deld data-i=${i}>Hapus</button></div>`).join(''):'<p class=mut>Tidak ada delay.</p>'}
-<h3>Waktu studi</h3><div class=g2><div class=fl><label>Start time</label><input type=time data-t=start value="${tv(S.start)}"></div><div class=fl><label>End time</label><input type=time data-t=end value="${tv(S.end)}"></div></div><button class="btn p big" data-a=res>Lihat hasil</button>`}
-function vRes(){const K=calc(S);save();return `<h1>Hasil</h1><p class=mut>Sr. No. ${S.f.sr||'-'} · ${K.N} siklus · ${hm(S.start)} sampai ${hm(S.end)}</p><div class=card><table><tr><th>Elemen</th><th>ΣOT</th><th>ΣOT / N</th></tr>${S.els.map((x,i)=>`<tr><td>${i+1}. ${esc(x)}</td><td>${K.sum[i]}</td><td><b>${K.avg[i].toFixed(2)}</b></td></tr>`).join('')}<tr class=tot><td colspan=2>Jumlah ΣOT / N</td><td>${K.tot.toFixed(2)} dtk</td></tr></table></div>
-<div class=card><div class=kv><span>Capacity 100% (3600 ÷ ${K.tot.toFixed(2)})</span><b>${K.c100.toFixed(2)} /jam</b></div><div class=kv><span>Capacity 90%</span><b class=big2>${K.c90.toFixed(2)} /jam</b></div><div class=kv><span>Data aktual (tanya operator)</span><input id=akt type=number inputmode=numeric value="${esc(S.aktual)}" style="width:80px;text-align:center"></div></div>
-<p class=mut>Rate dan BT dikosongkan.</p>${dl?'<button class="btn p big" data-a=dlpdf>Unduh PDF</button>':'<p class=mut>Unduh PDF tersedia saat halaman dibuka di claude.ai.</p>'}<div class=row><button class=btn data-a=back>Edit data</button><button class=btn data-a=new>Studi baru</button></div>`}
+  return `<h1>Time Study Form</h1><p class=mut>Fill in the details, then define the work elements.</p>
+  <h3>Product</h3><div class=g2>${fl('Product code','code')}${fl('Sr. No.','sr')}</div>${fl('Description (operation)','desc')}<div class=g2>${fl('Fabric type','fabric')}${fl('Total units (cycles)','units','number')}</div>
+  <h3>Operator & machine</h3><div class=g2>${fl('Name','name')}${fl('Emp. No','emp')}${fl('Dept.','dept')}${fl('Section','sect')}${fl('M/C type','mtype')}${fl('M/C no.','mno')}</div>
+  <h3>Approval</h3><div class=g2>${fl('Date','date','text',1)}${fl('Incharge','incharge')}<div class=fl><label>Start time (auto)</label><input value="Auto" readonly></div><div class=fl><label>End time (auto)</label><input value="Auto" readonly></div></div>${fl('Done by (IE)','by')}
+  <h3>Sketch</h3><div class=card><div class=sk>${S.sketch?`<img alt="Sketch" src="${S.sketch}">`:'<span class=mut>No sketch yet</span>'}</div><div class=row><button class=btn data-a=autosk>Auto-generate from description</button><label class=btn>Use photo<input type=file accept="image/*" hidden id=ph></label></div></div>
+  <h3>Work Elements</h3><div class=card>${S.els.map((x,i)=>`<div class=row><span class=num>${i+1}</span><input data-el=${i} value="${esc(x)}">${S.els.length>1?`<button class=btn data-a=delel data-i=${i} aria-label="Delete element ${i+1}">Delete</button>`:''}</div>`).join('')}<button class=btn data-a=addel>+ Add element</button></div>
+  <button class="btn p big" data-a=go>Next: start observation</button>${H.length?`<h3>History</h3><div class=card>${H.slice(0,8).map((h,i)=>{const k=calc(h);return`<div class=row><div class=grow><b>${esc(h.f.code||'-')}</b> · ${esc(h.f.name||'-')}<br><span class=mut>${h.f.date} · Sr. ${h.f.sr} · 90%: ${k.c90.toFixed(2)}/hr</span></div><button class=btn data-a=hpdf data-i=${i}>PDF</button><button class="btn d" data-a=delh data-i=${i} aria-label="Delete history ${i+1}">Delete</button></div>`}).join('')}</div>`:''}`;
+}
+function vRun(){
+  const{c,e}=pos(),on=!!S.start;
+  const rows=S.els.map((x,i)=>{const o=S.seq.find(y=>y.k==='e'&&y.c===c&&y.e===i);return`<div class="el${i===e?' cur':''}"><span>${i+1}. ${esc(x)}</span><b>${o?o.top+' sec':i===e&&on?'running':'–'}</b></div>`}).join('');
+  const dlg=S.dly!=null?`<div class=sheet><b>Delay cause</b><div class=chips>${CA.map(x=>`<button class=chip data-a=cause data-v="${x}">${x}</button>`).join('')}</div><div class=row><input id=cx placeholder="Other cause"><button class=btn data-a=causex>Save</button></div></div>`:'';
+  return `<h1>Observation</h1><p class=mut>Cycle ${Math.min(c+1,S.f.units)} of ${S.f.units} · ${on?'Started '+hm(S.start):'Not started yet'}</p><div class="card ctr"><div class=mut>Stopwatch (min:sec)</div><div class=clk id=clk>${on?clk(el()):'0:00'}</div></div>
+  ${on?`<div class=row><button class="btn p huge" data-a=lap>LAP<small>Element ${e+1} done</small></button><button class="btn w huge sm" data-a=dly>Delay</button></div><div class=card>${rows}</div><button class="btn big" data-a=fin>Finish study</button>`:`<button class="btn p huge" data-a=begin>Start stopwatch</button>`}${dlg}`;
+}
+function vEdit(){
+  const idx={};S.seq.forEach((x,i)=>{if(x.k==='e')idx[x.c+'_'+x.e]=i});
+  const full=Math.floor(S.seq.filter(x=>x.k==='e').length/S.els.length);
+  return `<h1>Review & Edit Data</h1><p class=mut>Edit numbers or names if needed. Results recalculate automatically.</p>
+  <h3>Elements</h3><div class=card>${S.els.map((x,i)=>`<div class=row><span class=num>${i+1}</span><input data-el=${i} value="${esc(x)}"></div>`).join('')}</div>
+  <h3>Element times (seconds)</h3><div class="card sc"><table><tr><th>Cycle</th>${S.els.map((_,i)=>`<th>E${i+1}</th>`).join('')}</tr>${Array.from({length:full},(_,c)=>`<tr><th>${c+1}</th>${S.els.map((_,e)=>`<td><input type=number inputmode=numeric min=0 data-top=${idx[c+'_'+e]} value="${S.seq[idx[c+'_'+e]].top}"></td>`).join('')}</tr>`).join('')}</table></div>
+  <h3>Delay</h3>${S.seq.some(x=>x.k==='d')?S.seq.map((x,i)=>x.k!=='d'?'':`<div class="card row"><div class=grow><label>Cycle ${x.c+1} · cause</label><input data-cause=${i} value="${esc(x.cause)}"></div><div><label>Gap (sec)</label><input type=number min=0 data-gap=${i} value="${x.gap}" style="width:80px"></div><button class=btn data-a=deld data-i=${i}>Delete</button></div>`).join(''):'<p class=mut>No delays recorded.</p>'}
+  <h3>Study time</h3><div class=g2><div class=fl><label>Start time</label><input type=time data-t=start value="${tv(S.start)}"></div><div class=fl><label>End time</label><input type=time data-t=end value="${tv(S.end)}"></div></div>
+  <button class="btn p big" data-a=res>View results</button>`;
+}
+function vRes(){
+  const K=calc(S);save();
+  return `<h1>Results</h1><p class=mut>Sr. No. ${S.f.sr||'-'} · ${K.N} cycles · ${hm(S.start)} to ${hm(S.end)}</p>
+  <div class=card><table><tr><th>Element</th><th>ΣOT</th><th>ΣOT / N</th></tr>${S.els.map((x,i)=>`<tr><td>${i+1}. ${esc(x)}</td><td>${K.sum[i]}</td><td><b>${K.avg[i].toFixed(2)}</b></td></tr>`).join('')}<tr class=tot><td colspan=2>Total ΣOT / N</td><td>${K.tot.toFixed(2)} sec</td></tr></table></div>
+  <div class=card><div class=kv><span>Capacity 100% (3600 ÷ ${K.tot.toFixed(2)})</span><b>${K.c100.toFixed(2)} /hr</b></div><div class=kv><span>Capacity 90%</span><b class=big2>${K.c90.toFixed(2)} /hr</b></div><div class=kv><span>Actual data (ask operator)</span><input id=akt type=number inputmode=numeric value="${esc(S.aktual)}" style="width:80px;text-align:center"></div></div>
+  <p class=mut>Rate and BT are left blank.</p><button class="btn p big" data-a=dlpdf>Download PDF</button><div class=row><button class=btn data-a=back>Edit data</button><button class=btn data-a=new>New study</button></div>`;
+}
 function render(){$('#app').innerHTML={setup:vSetup,run:vRun,edit:vEdit,res:vRes}[S.ph]();window.scrollTo(0,0)}
 function tick(){clearInterval(tm);tm=setInterval(()=>{const c=$('#clk');if(c&&S.start&&!S.end)c.textContent=clk(el())},250)}
 const norm=i=>{const c=document.createElement('canvas');c.width=600;c.height=400;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,600,400);const r=Math.min(600/i.width,400/i.height),w=i.width*r,h=i.height*r;x.drawImage(i,(600-w)/2,(400-h)/2,w,h);return c.toDataURL('image/png')};
 const loadImg=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});
 async function pdfOf(X){const o=S;S=X;try{return await mkPdf(X)}finally{S=o}}
-async function savePdf(X){try{const b=await pdfOf(X);await dl.save({filename:'Time-Study-'+(X.f.code||'form').replace(/[^\w-]+/g,'_')+'-'+X.f.date.replace(/\//g,'-')+'.pdf',data:b})}catch(e){if(!e||e.code!=='declined')msg('PDF gagal dibuat atau disimpan.')}}
+async function savePdf(X){
+  try{
+    const b=await pdfOf(X);
+    const code=(X.f.code||'form').trim().replace(/[^\w-]+/g,'_').toLowerCase();
+    const sect=(X.f.sect||'section').trim().replace(/[^\w-]+/g,'_').toLowerCase();
+    const date=(X.f.date||'').replace(/\//g,'-');
+    const fn=`time-study-${code}-${sect}-${date}.pdf`;
+    if(dl){await dl.save({filename:fn,data:b})}
+    else{const blob=new Blob([b],{type:'application/pdf'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+  }catch(e){if(!e||e.code!=='declined')msg('Failed to generate or save PDF.')}
+}
 const A={
-go(){if(!S.f.desc.trim()||S.els.some(x=>!x.trim())){msg('Isi deskripsi dan nama semua elemen.');return}if(!(+S.f.units>0))S.f.units=12;msg('');ls.set('by',S.f.by);S.ph='run';render()},
-addel(){S.els.push('Elemen '+(S.els.length+1));render()},delel(d){S.els.splice(+d.i,1);render()},
-begin(){T0=Date.now();S.start=T0;tick();render()},
-lap(){const t=el(),{c,e}=pos();S.seq.push({k:'e',c,e,top:Math.max(0,t-base())});pos().c>=+S.f.units?A.fin():render()},
-dly(){const t=el(),l=[...S.seq].reverse().find(x=>x.k==='e');S.seq.push({k:'d',c:l?l.c:0,cause:'Lainnya',gap:Math.max(0,t-base())});S.dly=S.seq.length-1;render()},
-cause(d){S.seq[S.dly].cause=d.v;S.dly=null;render()},causex(){const v=$('#cx').value.trim();if(v)S.seq[S.dly].cause=v;S.dly=null;render()},
-fin(){const full=Math.floor(S.seq.filter(x=>x.k==='e').length/S.els.length);if(!full){msg('Belum ada siklus lengkap.');return}msg('');S.seq=S.seq.filter(x=>x.c<full);S.dly=null;S.end=Date.now();clearInterval(tm);S.ph='edit';render()},
-deld(d){S.seq.splice(+d.i,1);render()},res(){S.ph='res';render()},back(){S.ph='edit';render()},
-new(){S=fresh();render()},
-async dlpdf(){await savePdf(S)},async hpdf(d){const h=H[+d.i];await savePdf({...h,sketch:null,ph:'res'})},
-async autosk(){msg('Membuat sketsa…');try{const r=await smp('Buat sketsa garis sederhana dalam SVG (viewBox 0 0 150 100, hanya elemen path, line, polyline, rect, circle, ellipse; stroke #555, fill none, tanpa teks) dari bagian pakaian yang dikerjakan: '+S.f.desc+'. Balas hanya kode SVG.');let s=(r.text.match(/<svg[\s\S]*<\/svg>/i)||[])[0];if(!s)throw 0;
-s=s.replace(/<script[\s\S]*?<\/script>/gi,'').replace(/<svg([^>]*)>/i,(m,a)=>'<svg'+a.replace(/\s(width|height)="[^"]*"/gi,'')+(/xmlns=/.test(a)?'':' xmlns="http://www.w3.org/2000/svg"')+' width="600" height="400">');
-S.sketch=norm(await loadImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)));msg('');render()}catch{msg('Sketsa otomatis gagal. Silakan pakai foto.')}}};
+  go(){if(!S.f.desc.trim()||S.els.some(x=>!x.trim())){msg('Please fill in the description and all element names.');return}if(!(+S.f.units>0))S.f.units=12;msg('');ls.set('by',S.f.by);S.ph='run';render()},
+  addel(){S.els.push('Element '+(S.els.length+1));render()},
+  delel(d){S.els.splice(+d.i,1);render()},
+  begin(){T0=Date.now();S.start=T0;tick();render()},
+  lap(){const t=el(),{c,e}=pos();S.seq.push({k:'e',c,e,top:Math.max(0,t-base())});pos().c>=+S.f.units?A.fin():render()},
+  dly(){const t=el(),l=[...S.seq].reverse().find(x=>x.k==='e');S.seq.push({k:'d',c:l?l.c:0,cause:'Other',gap:Math.max(0,t-base())});S.dly=S.seq.length-1;render()},
+  cause(d){S.seq[S.dly].cause=d.v;S.dly=null;render()},
+  causex(){const v=$('#cx').value.trim();if(v)S.seq[S.dly].cause=v;S.dly=null;render()},
+  fin(){const full=Math.floor(S.seq.filter(x=>x.k==='e').length/S.els.length);if(!full){msg('No complete cycle recorded yet.');return}msg('');S.seq=S.seq.filter(x=>x.c<full);S.dly=null;S.end=Date.now();clearInterval(tm);S.ph='edit';render()},
+  deld(d){S.seq.splice(+d.i,1);render()},
+  delh(d){H.splice(+d.i,1);ls.set('hist',H);render()},
+  res(){S.ph='res';render()},
+  back(){S.ph='edit';render()},
+  new(){S=fresh();render()},
+  async dlpdf(){await savePdf(S)},
+  async hpdf(d){const h=H[+d.i];await savePdf({...h,sketch:null,ph:'res'})},
+  async autosk(){
+    const desc=(S.f.desc||'').trim();
+    if(!desc){msg('Please fill in the Description (operation) field first.');return}
+    msg('Generating sketch…');
+    try{
+      let s;
+      if(smp){
+        const r=await smp('Create a simple line sketch in SVG (viewBox 0 0 150 100, using only path, line, polyline, rect, circle, ellipse; stroke #555, fill none, no text) of the garment part being sewn: '+desc+'. Reply with SVG code only.');
+        s=(r.text.match(/<svg[\s\S]*<\/svg>/i)||[])[0];
+      }
+      if(!s){
+        const d=desc.toLowerCase(),st='stroke="#334155" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"',dt='stroke="#C0272D" stroke-width="1.1" stroke-dasharray="3,2" fill="none"';
+        let g='';
+        if(/kerah|collar|leher|neck/.test(d))g=`<path d="M25,68 Q75,82 125,68 L112,34 Q75,52 38,34 Z" ${st}/><path d="M38,34 Q75,18 112,34 Q75,56 38,34 Z" ${st}/><path d="M40,40 Q75,60 110,40" ${dt}/>`;
+        else if(/lengan|sleeve|ketiak|armhole|manset|cuff/.test(d))g=`<path d="M42,20 Q75,12 108,20 L122,74 L30,74 Z" ${st}/><rect x="30" y="66" width="92" height="14" ${st}/><line x1="34" y1="73" x2="118" y2="73" ${dt}/>`;
+        else if(/saku|pocket|kantong/.test(d))g=`<path d="M42,20 L108,20 L108,64 L75,80 L42,64 Z" ${st}/><line x1="42" y1="30" x2="108" y2="30" ${st}/><path d="M46,24 L104,24 L104,61 L75,75 L46,61 Z" ${dt}/>`;
+        else if(/celana|pant|zipper|resleting|fly/.test(d))g=`<path d="M38,14 L112,14 L118,82 L84,82 L75,44 L66,82 L32,82 Z" ${st}/><line x1="75" y1="14" x2="75" y2="44" ${dt}/><line x1="38" y1="22" x2="112" y2="22" ${st}/>`;
+        else if(/kancing|button|lubang|plaket|placket/.test(d))g=`<rect x="62" y="14" width="26" height="68" ${st}/><line x1="75" y1="14" x2="75" y2="82" ${dt}/>`+[28,48,68].map(y=>`<circle cx="75" cy="${y}" r="5.5" ${st}/><circle cx="73" cy="${y-1.5}" r=".8" fill="#334155"/><circle cx="77" cy="${y+1.5}" r=".8" fill="#334155"/>`).join('');
+        else if(/baju|kemeja|kaos|t-shirt|shirt|body|badan|hem|bawah/.test(d))g=`<path d="M50,18 L34,26 L18,46 L34,54 L44,42 L44,80 L106,80 L106,42 L116,54 L132,46 L116,26 L100,18 Q75,30 50,18 Z" ${st}/><line x1="44" y1="72" x2="106" y2="72" ${dt}/>`;
+        else g=`<rect x="24" y="22" width="102" height="52" rx="4" ${st}/><path d="M30,48 L120,48" ${dt}/><path d="M24,34 L126,34 M24,62 L126,62" stroke="#94A3B8" stroke-width="1" fill="none"/>`;
+        const lbl=esc(desc.length>28?desc.slice(0,27)+'…':desc);
+        s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 100" width="600" height="400"><rect width="150" height="100" fill="#fff"/>${g}<text x="75" y="94" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="#475569" text-anchor="middle">${lbl}</text></svg>`;
+      }else{
+        s=s.replace(/<script[\s\S]*?<\/script>/gi,'').replace(/<svg([^>]*)>/i,(m,a)=>'<svg'+a.replace(/\s(width|height)="[^"]*"/gi,'')+(/xmlns=/.test(a)?'':' xmlns="http://www.w3.org/2000/svg"')+' width="600" height="400">');
+      }
+      S.sketch=norm(await loadImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)));
+      msg('');render();
+    }catch{msg('Auto sketch failed. Please use a photo instead.')}
+  }
+};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset)});
-document.addEventListener('input',e=>{const t=e.target,D=t.dataset;if(D.f)S.f[D.f]=t.value;else if(D.el!=null)S.els[+D.el]=t.value;else if(D.top!=null)S.seq[+D.top].top=Math.max(0,+t.value||0);else if(D.gap!=null)S.seq[+D.gap].gap=Math.max(0,+t.value||0);else if(D.cause!=null)S.seq[+D.cause].cause=t.value;else if(D.t){if(t.value){const[h,m]=t.value.split(':'),d=new Date(S[D.t]);d.setHours(+h,+m,0,0);S[D.t]=d.getTime()}}else if(t.id==='akt'){S.aktual=t.value;save()}});
-document.addEventListener('change',async e=>{if(e.target.id!=='ph'||!e.target.files[0])return;try{const u=await new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(e.target.files[0])});S.sketch=norm(await loadImg(u));render()}catch{msg('Foto tidak bisa dibaca.')}});
+document.addEventListener('input',e=>{
+  const t=e.target,D=t.dataset;
+  if(D.f)S.f[D.f]=t.value;
+  else if(D.el!=null)S.els[+D.el]=t.value;
+  else if(D.top!=null)S.seq[+D.top].top=Math.max(0,+t.value||0);
+  else if(D.gap!=null)S.seq[+D.gap].gap=Math.max(0,+t.value||0);
+  else if(D.cause!=null)S.seq[+D.cause].cause=t.value;
+  else if(D.t){if(t.value){const[h,m]=t.value.split(':'),d=new Date(S[D.t]);d.setHours(+h,+m,0,0);S[D.t]=d.getTime()}}
+  else if(t.id==='akt'){S.aktual=t.value;save()}
+});
+document.addEventListener('change',async e=>{
+  if(e.target.id!=='ph'||!e.target.files[0])return;
+  try{const u=await new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(e.target.files[0])});S.sketch=norm(await loadImg(u));render()}
+  catch{msg('Could not read the photo.')}
+});
 render();
 if(window.claude)claude.use('sample').then(f=>{if(f){smp=f;if(S.ph==='setup')render()}}).catch(()=>{}),claude.use('downloads').then(f=>{dl=f;if(S.ph==='res')render()}).catch(()=>{});
 </script>
